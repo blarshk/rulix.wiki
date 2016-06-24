@@ -27,7 +27,7 @@ Rulix::Mutator.run data, rules
 #=> { name: 'Johnson and Johnson' }
 ```
 
-`strip` - Remove leading and trailing whitespace from a string (as the String#strip function does), also strips out patterns or substrings specified with `gsub`.
+`strip` - Remove leading and trailing whitespace from a string (as the `String#strip` function does), also strips out patterns or substrings specified with `gsub`.
 
 ```ruby
 data = { name: 'The Great Don Juan   ', phone_number: '111-111-1111' }
