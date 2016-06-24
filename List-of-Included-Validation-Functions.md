@@ -10,14 +10,14 @@
 { street: :alphanum }
 ```
 
-`email` - Validates that the field is an email address. It uses a very simple regular expression (`/.*@.*/`) for very basic email address validation. If your app requires stricter email address validation, you can override the `:email` function in the Mutator registry. You could also simply use a `format` validator with a more complex pattern.
+`email` - Validates that the field is an email address. It uses a very simple regular expression (`/.*@.*/`) for very basic email address validation. If your app requires stricter email address validation, you can override the `:email` function in the Validator registry. You could also simply use a `format` validator with a more complex pattern.
 
 ```ruby
 # Basic Usage
 { email: :email }
 
 # Overriding in the register
-Rulix::Mutator.register :email do |email|
+Rulix::Validator.register :email do |email|
   (email && /\A([\w+\-].?)+@[a-z\d\-]+(\.[a-z]+)*\.[a-z]+\z/i === email) || [false, 'is not an email address']
 end
 
